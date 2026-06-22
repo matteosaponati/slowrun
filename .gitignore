@@ -5,3 +5,7 @@ logit_avg_ckpts/
 tiny_ckpts/
 runs/
 __pycache__/
+baseline_cache/
+.slowrun-cache/
+.venv/
+.venv-cache-build/

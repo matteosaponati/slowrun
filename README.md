@@ -26,6 +26,22 @@ python prepare_data.py
 torchrun --standalone --nproc_per_node=8 train.py
 ```
 
+For Tiny-track experiments on rented 8xH100 nodes, avoid paying for repeated
+package downloads and FineWeb preprocessing. Build the reusable cache once, then
+launch from cache on the GPU machine:
+
+```bash
+SLOWRUN_CACHE_OUT=baseline_cache ./scripts/build_tiny_cache.sh
+
+SLOWRUN_FINEWEB_CACHE="https://.../fineweb_data.tar.gz" \
+SLOWRUN_WHEELHOUSE_CACHE="https://.../wheelhouse.tar.gz" \
+SLOWRUN_RUN_NAME=baseline-reproduction \
+./scripts/run_tiny_cached.sh
+```
+
+See [docs/tiny-baseline-cache.md](docs/tiny-baseline-cache.md) for the full
+cache workflow.
+
 ## World Record History
 
 We accept PRs that achieve a new World Record validation loss within the track's time limit, and add an entry below for each improvement.

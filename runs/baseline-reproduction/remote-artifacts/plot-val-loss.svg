@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="84" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#253044">Slowrun Tiny Baseline: Validation Loss</text>
+<text x="84" y="58" font-family="Arial, sans-serif" font-size="14" fill="#607086">Epoch validation loss, with leaderboard target and final averaged model values</text>
+<line x1="84" y1="586.35" x2="964" y2="586.35" stroke="#d9dee7" stroke-width="1"/>
+<text x="74" y="590.35" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#607086">2</text>
+<line x1="84" y1="477.64" x2="964" y2="477.64" stroke="#d9dee7" stroke-width="1"/>
+<text x="74" y="481.64" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#607086">4</text>
+<line x1="84" y1="368.93" x2="964" y2="368.93" stroke="#d9dee7" stroke-width="1"/>
+<text x="74" y="372.93" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#607086">6</text>
+<line x1="84" y1="260.22" x2="964" y2="260.22" stroke="#d9dee7" stroke-width="1"/>
+<text x="74" y="264.22" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#607086">8</text>
+<line x1="84" y1="151.51" x2="964" y2="151.51" stroke="#d9dee7" stroke-width="1"/>
+<text x="74" y="155.51" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#607086">10</text>
+<line x1="84" y1="42.80" x2="964" y2="42.80" stroke="#d9dee7" stroke-width="1"/>
+<text x="74" y="46.80" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#607086">12</text>
+<line x1="84.00" y1="74" x2="84.00" y2="548" stroke="#d9dee7" stroke-width="1"/>
+<text x="84.00" y="572" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#607086">0</text>
+<line x1="392.77" y1="74" x2="392.77" y2="548" stroke="#d9dee7" stroke-width="1"/>
+<text x="392.77" y="572" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#607086">1k</text>
+<line x1="701.54" y1="74" x2="701.54" y2="548" stroke="#d9dee7" stroke-width="1"/>
+<text x="701.54" y="572" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#607086">2k</text>
+<line x1="1010.32" y1="74" x2="1010.32" y2="548" stroke="#d9dee7" stroke-width="1"/>
+<text x="1010.32" y="572" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#607086">3k</text>
+<line x1="84" y1="548" x2="964" y2="548" stroke="#253044" stroke-width="1.5"/>
+<line x1="84" y1="74" x2="84" y2="548" stroke="#253044" stroke-width="1.5"/>
+<text x="500" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#253044">step</text>
+<text transform="translate(24 310) rotate(-90)" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#253044">validation loss</text>
+<line x1="84" y1="515.31" x2="964" y2="515.31" stroke="#d12f2f" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="958" y="508.31" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#d12f2f">README target 3.307</text>
+<path d="M84.00,106.69 L142.67,432.43 L201.33,455.16 L260.00,463.26 L318.67,470.12 L377.33,476.75 L436.00,481.54 L494.67,489.00 L553.33,495.97 L612.00,499.13 L670.67,501.33 L729.33,500.80 L788.00,512.22 L846.67,513.00 L905.33,513.35 L964.00,512.39" fill="none" stroke="#246bfe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="84" y1="578" x2="112" y2="578" stroke="#246bfe" stroke-width="3"/>
+<text x="120" y="582" font-family="Arial, sans-serif" font-size="13" fill="#253044">epoch val loss</text>
+<circle cx="964.00" cy="515.14" r="4" fill="#168a55"/>
+<text x="972.00" y="507.14" font-family="Arial, sans-serif" font-size="12" fill="#168a55">ckpt avg 3.310179</text>
+<circle cx="964.00" cy="514.17" r="4" fill="#7c3aed"/>
+<text x="972.00" y="506.17" font-family="Arial, sans-serif" font-size="12" fill="#7c3aed">EMA 3.327983</text>
+</svg>

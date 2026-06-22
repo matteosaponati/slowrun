@@ -1,0 +1,19 @@
+{
+  "source_log": "runs/baseline-reproduction/remote-artifacts/train-final.log",
+  "step_points": 2850,
+  "validation_points": 16,
+  "plots": [
+    "plot-train-loss.svg",
+    "plot-val-loss.svg",
+    "plot-throughput.svg",
+    "plot-mfu.svg"
+  ],
+  "checkpoint_avg": {
+    "bpb": 1.075679,
+    "loss": 3.310179
+  },
+  "ema": {
+    "bpb": 1.081489,
+    "loss": 3.327983
+  }
+}
