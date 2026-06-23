@@ -19,6 +19,7 @@ PYTHON_BIN="${PYTHON:-python3}"
 WHEEL_PLATFORMS="${SLOWRUN_WHEEL_PLATFORMS:-manylinux_2_28_x86_64 manylinux_2_27_x86_64 manylinux2014_x86_64 manylinux_2_17_x86_64}"
 WHEEL_PYTHON_VERSION="${SLOWRUN_WHEEL_PYTHON_VERSION:-312}"
 WHEEL_ABI="${SLOWRUN_WHEEL_ABI:-cp312}"
+BUILD_WHEELHOUSE_MODE="${SLOWRUN_BUILD_WHEELHOUSE_MODE:-auto}"
 export CACHE_OUT
 
 mkdir -p "$CACHE_OUT" "$WHEELHOUSE_DIR"
@@ -28,19 +29,49 @@ mkdir -p "$CACHE_OUT" "$WHEELHOUSE_DIR"
 source "$VENV_DIR/bin/activate"
 
 python -m pip install --upgrade pip
-platform_args=()
-for platform in $WHEEL_PLATFORMS; do
-  platform_args+=(--platform "$platform")
-done
 
-python -m pip download \
-  --only-binary=:all: \
-  --implementation cp \
-  "${platform_args[@]}" \
-  --python-version "$WHEEL_PYTHON_VERSION" \
-  --abi "$WHEEL_ABI" \
-  -r requirements.txt \
-  -d "$WHEELHOUSE_DIR"
+build_for_linux_target=false
+if [[ "$BUILD_WHEELHOUSE_MODE" == "native" ]]; then
+  build_for_linux_target=false
+elif [[ "$BUILD_WHEELHOUSE_MODE" == "cross" ]]; then
+  build_for_linux_target=true
+elif [[ "$(uname -s)" != "Linux" ]]; then
+  build_for_linux_target=true
+fi
+
+if [[ "$build_for_linux_target" == "true" ]]; then
+  echo "Building cross-platform wheelhouse for Linux cp${WHEEL_PYTHON_VERSION}."
+  echo "For a complete torch CUDA wheelhouse, prefer running this script on Linux."
+  platform_args=()
+  for platform in $WHEEL_PLATFORMS; do
+    platform_args+=(--platform "$platform")
+  done
+
+  python -m pip download \
+    --only-binary=:all: \
+    --implementation cp \
+    "${platform_args[@]}" \
+    --python-version "$WHEEL_PYTHON_VERSION" \
+    --abi "$WHEEL_ABI" \
+    -r requirements.txt \
+    -d "$WHEELHOUSE_DIR"
+else
+  echo "Building native Linux wheelhouse with full transitive dependencies."
+  python -m pip download \
+    --only-binary=:all: \
+    -r requirements.txt \
+    -d "$WHEELHOUSE_DIR"
+
+  tmp_venv="$CACHE_OUT/.wheelhouse-test-venv"
+  rm -rf "$tmp_venv"
+  "$PYTHON_BIN" -m venv "$tmp_venv"
+  "$tmp_venv/bin/python" -m pip install --no-index --find-links "$WHEELHOUSE_DIR" -r requirements.txt
+  "$tmp_venv/bin/python" - <<'PY'
+import torch
+print("verified torch", torch.__version__)
+PY
+  rm -rf "$tmp_venv"
+fi
 
 # Install local-platform deps only for prepare_data.py. The wheelhouse above is
 # intentionally Linux-targeted and may not be installable on this builder.
@@ -90,6 +121,7 @@ manifest = {
     "track": "tiny",
     "created_by": "scripts/build_tiny_cache.sh",
     "wheel_target": {
+        "mode": os.environ.get("SLOWRUN_BUILD_WHEELHOUSE_MODE", "auto"),
         "platforms": os.environ.get(
             "SLOWRUN_WHEEL_PLATFORMS",
             "manylinux_2_28_x86_64 manylinux_2_27_x86_64 manylinux2014_x86_64 manylinux_2_17_x86_64",

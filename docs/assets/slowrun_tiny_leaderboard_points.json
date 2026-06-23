@@ -1,0 +1,156 @@
+[
+  {
+    "rank": 1,
+    "val_loss": 3.428,
+    "description": "Baseline: 300M transformer, weight decay 0.8, dropout 0.1",
+    "date": "03/02/26",
+    "time_minutes": 13.7,
+    "cumulative_scheduled_flops_proxy": 3.182373527069434e+18,
+    "normalized_compute_proxy": 0.972320794889993,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 2,
+    "val_loss": 3.41,
+    "description": "Add swiglu activation",
+    "date": "03/02/26",
+    "time_minutes": 14.4,
+    "cumulative_scheduled_flops_proxy": 3.3449765539999887e+18,
+    "normalized_compute_proxy": 1.022001419446416,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 3,
+    "val_loss": 3.395,
+    "description": "Add U-Net architecture",
+    "date": "03/03/26",
+    "time_minutes": 14.5,
+    "cumulative_scheduled_flops_proxy": 3.368205557847211e+18,
+    "normalized_compute_proxy": 1.029098651525905,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 4,
+    "val_loss": 3.385,
+    "description": "Add gating per attention head",
+    "date": "03/04/26",
+    "time_minutes": 14.6,
+    "cumulative_scheduled_flops_proxy": 3.391434561694433e+18,
+    "normalized_compute_proxy": 1.036195883605394,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 5,
+    "val_loss": 3.383,
+    "description": "Update warmdown ratio",
+    "date": "03/06/26",
+    "time_minutes": 14.6,
+    "cumulative_scheduled_flops_proxy": 3.391434561694433e+18,
+    "normalized_compute_proxy": 1.036195883605394,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 6,
+    "val_loss": 3.374,
+    "description": "Half truncated RoPE, partial key offset, residual lambdas to 1.1",
+    "date": "03/06/26",
+    "time_minutes": 14.8,
+    "cumulative_scheduled_flops_proxy": 3.4378925693888773e+18,
+    "normalized_compute_proxy": 1.050390347764372,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 7,
+    "val_loss": 3.365,
+    "description": "Add weight decay schedule",
+    "date": "03/15/26",
+    "time_minutes": 14.8,
+    "cumulative_scheduled_flops_proxy": 3.4378925693888773e+18,
+    "normalized_compute_proxy": 1.050390347764372,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 8,
+    "val_loss": 3.353,
+    "description": "Add EMA parameter averaging",
+    "date": "03/18/26",
+    "time_minutes": 14.9,
+    "cumulative_scheduled_flops_proxy": 3.4611215732360996e+18,
+    "normalized_compute_proxy": 1.057487579843861,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 9,
+    "val_loss": 3.345,
+    "description": "Add Stochastic Weight Averaging (SWA)",
+    "date": "04/01/26",
+    "time_minutes": 14.6,
+    "cumulative_scheduled_flops_proxy": 3.391434561694433e+18,
+    "normalized_compute_proxy": 1.036195883605394,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 10,
+    "val_loss": 3.332,
+    "description": "Add document-level shuffling",
+    "date": "04/24/26",
+    "time_minutes": 14.7,
+    "cumulative_scheduled_flops_proxy": 3.414663565541655e+18,
+    "normalized_compute_proxy": 1.0432931156848828,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 11,
+    "val_loss": 3.329,
+    "description": "Add learnable XSA",
+    "date": "06/07/26",
+    "time_minutes": 14.7,
+    "cumulative_scheduled_flops_proxy": 3.414663565541655e+18,
+    "normalized_compute_proxy": 1.0432931156848828,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 12,
+    "val_loss": 3.324,
+    "description": "Add 2x recurrence",
+    "date": "06/07/26",
+    "time_minutes": 14.9,
+    "cumulative_scheduled_flops_proxy": 3.4611215732360996e+18,
+    "normalized_compute_proxy": 1.057487579843861,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 13,
+    "val_loss": 3.315,
+    "description": "Add fp8 MTP + full-layer XSA",
+    "date": "06/08/26",
+    "time_minutes": 13.9,
+    "cumulative_scheduled_flops_proxy": 3.228831534763878e+18,
+    "normalized_compute_proxy": 0.9865152590489709,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  },
+  {
+    "rank": 14,
+    "val_loss": 3.307,
+    "description": "Merge 2x recurrence with latest changes",
+    "date": "06/14/26",
+    "time_minutes": 14.1,
+    "cumulative_scheduled_flops_proxy": 3.2752895424583224e+18,
+    "normalized_compute_proxy": 1.000709723207949,
+    "source": "https://github.com/qlabs-eng/slowrun#tiny-track",
+    "compute_note": "Proxy: 8-H100 baseline scheduled FLOPs scaled by reported leaderboard minutes / 14.09 min baseline reproduction training time."
+  }
+]

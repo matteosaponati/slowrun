@@ -1,0 +1,18 @@
+[
+  {
+    "run": "1-H100 proxy",
+    "scheduled_flops": 4.090783817583821e+17,
+    "normalized_compute": 0.12498703057334216,
+    "train_loss": 3.727123,
+    "val_loss_best": 3.7395111887078536,
+    "val_loss_final_ema": 3.7395111887078536
+  },
+  {
+    "run": "8-H100 baseline",
+    "scheduled_flops": 3.2729666420736e+18,
+    "normalized_compute": 1.0,
+    "train_loss": 2.926936,
+    "val_loss_best": 3.3101790578741777,
+    "val_loss_final_ema": 3.3279834546540914
+  }
+]

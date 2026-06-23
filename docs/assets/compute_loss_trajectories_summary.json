@@ -1,0 +1,20 @@
+{
+  "1-H100 proxy": {
+    "avg_flops_per_token": 276196492.8,
+    "effective_tokens": 1481113600,
+    "steps": 2825,
+    "total_flops": 4.090783817583821e+17,
+    "flops_per_step": 144806506817126.4,
+    "reported_best_val_loss": 3.7395111887078536,
+    "reported_final_ema_val_loss": 3.7395111887078536
+  },
+  "8-H100 baseline": {
+    "avg_flops_per_token": 2190417000.0,
+    "effective_tokens": 1494220800,
+    "steps": 2850,
+    "total_flops": 3.2729666420736e+18,
+    "flops_per_step": 1148409348096000.0,
+    "reported_best_val_loss": 3.3101790578741777,
+    "reported_final_ema_val_loss": 3.3279834546540914
+  }
+}

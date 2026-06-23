@@ -1,0 +1,21 @@
+# Background Records Index
+
+Chronological index of the Tiny-track leaderboard records split from [`general.md`](../general.md). Each entry links to the standalone record file and states the validation-loss transition from the previous record.
+
+| # | Date | Record | Validation-loss change | Summary |
+|---:|---:|---|---:|---|
+| 1 | 03-02 | [Baseline](record-01-baseline.md) | start at 3.428 | Original approximately 313M-parameter Tiny transformer with Q/K normalization, alternating short/full attention windows, value-embedding residuals, learned residual/input reinjection scalars, logit softcapping, and hybrid Muon/AdamW optimization. |
+| 2 | 03-02 | [SwiGLU](record-02-swiglu.md) | 3.428 -> 3.410 | Replaced the ReLU-squared MLP with a SwiGLU feed-forward block, adding input-dependent multiplicative gating in the MLP with a modest parameter increase. |
+| 3 | 03-03 | [U-Net architecture](record-03-u-net-style-mirrored-skip-connections.md) | 3.410 -> 3.395 | Added mirrored U-Net-style skip connections from the first eight transformer layers into the last eight layers, shortening information and gradient paths through depth. |
+| 4 | 03-04 | [Per-head attention gating](record-04-input-dependent-gate-for-each-attention-head.md) | 3.395 -> 3.385 | Added tiny token-dependent sigmoid gates for each attention head, allowing the model to suppress or emphasize individual head outputs per token. |
+| 5 | 03-06 | [Warmdown-ratio update](record-05-earlier-learning-rate-warmdown.md) | 3.385 -> 3.383 | Moved the learning-rate decay earlier in training by increasing the historical warmdown ratio, giving optimization more low-LR settling time. |
+| 6 | 03-06 | [Half-truncated RoPE, partial key offset, residual lambda initialization](record-06-half-truncated-rope-partial-key-offset-and-residual-initialization.md) | 3.383 -> 3.374 | Bundled partial positional invariance in RoPE, shifted key channels on full-window layers, and initialized residual multipliers at 1.1 to alter positional retrieval and depth weighting. |
+| 7 | 03-15 | [Weight-decay schedule](record-07-three-phase-weight-decay-schedule.md) | 3.374 -> 3.365 | Replaced constant weight decay with a three-phase schedule: strong early regularization, lower middle decay, and rising late decay to counter fixed-data overfitting. |
+| 8 | 03-18 | [EMA parameter averaging](record-08-exponential-moving-average-of-parameters.md) | 3.365 -> 3.353 | Added bias-corrected exponential moving average weights, using a smoothed parameter trajectory instead of relying only on the raw final checkpoint. |
+| 9 | 04-01 | [SWA and checkpoint averaging](record-09-swa-style-late-lr-cycles-and-recency-weighted-checkpoint-averaging.md) | 3.353 -> 3.345 | Added late cosine LR cycles, saved final-epoch checkpoints, and produced one recency-weighted averaged parameter set; also scaled base LRs and increased microbatch size. |
+| 10 | 04-24 | [Document-level shuffling](record-10-document-level-reshuffling-and-repacking.md) | 3.345 -> 3.332 | Repacked training data by shuffling whole documents each epoch before cutting rows, making accidental cross-document contexts vary across repeated passes. |
+| 11 | 06-07 | [Learnable XSA in first six layers](record-11-learnable-exclusive-self-attention-in-the-first-six-layers.md) | 3.332 -> 3.329 | Added learnable Exclusive Self-Attention in layers 0-5 to suppress components of attention output aligned with the current token's own value vector. |
+| 12 | 06-07 | [Late 2x recurrence branch](record-12-late-two-pass-weight-shared-recurrence.md) | 3.329 -> 3.324 | Introduced late two-pass, weight-shared recurrence with truncated backpropagation, making the trunk effectively deeper during the final training phase. |
+| 13 | 06-08 | [FP8 MTP + full-layer XSA branch](record-13-fp8-multi-token-prediction-and-full-layer-xsa.md) | 3.324 -> 3.315 | Added early multi-token prediction, a custom FP8 output-loss path, and XSA across all layers on a branch without recurrence. |
+| 14 | 06-14 | [Final merge: recurrence + FP8 MTP + all-layer XSA](record-14-final-merge-recurrence-fp8-mtp-all-layer-xsa.md) | 3.315 -> 3.307 | Merged late recurrence, FP8 multi-token prediction, all-layer XSA, and the accumulated architecture/data/regularization/averaging stack into the final 3.307 recipe. |
+
